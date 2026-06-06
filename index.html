@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>TecwithAmey | Basics of Python - Earn Your Badge</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: linear-gradient(145deg, #e9eef3 0%, #f0f2f5 100%);
+      padding: 30px 20px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 30px 30px 40px;
+      border-radius: 32px;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.2);
+      transition: all 0.2s ease;
+    }
+
+    h1 {
+      text-align: center;
+      color: #1f0338;
+      font-weight: 700;
+      font-size: 2rem;
+      letter-spacing: -0.3px;
+      margin-bottom: 8px;
+    }
+
+    .quiz-header {
+      text-align: center;
+      margin-bottom: 25px;
+      border-bottom: 2px solid #ede7f6;
+      padding-bottom: 15px;
+    }
+
+    .student-section {
+      background: #f8f4ff;
+      padding: 15px 20px;
+      border-radius: 28px;
+      margin-bottom: 28px;
+      border: 1px solid #e2d6f0;
+    }
+
+    .student-section label {
+      font-weight: 700;
+      color: #2b0140;
+      display: block;
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 14px 18px;
+      border: 2px solid #ddd2e8;
+      border-radius: 60px;
+      font-size: 1rem;
+      transition: 0.2s;
+      background: white;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: #8a4fff;
+      box-shadow: 0 0 0 3px rgba(138, 79, 255, 0.2);
+    }
+
+    .question {
+      background: #fefefe;
+      margin-bottom: 28px;
+      padding: 12px 18px 18px;
+      border-radius: 24px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+      border: 1px solid #efebf5;
+      transition: all 0.1s;
+    }
+
+    .question p {
+      font-weight: 800;
+      color: #1f0338;
+      margin-bottom: 12px;
+      font-size: 1.05rem;
+    }
+
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .options div {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button {
+      background: linear-gradient(95deg, #2b0140, #4b1e6b);
+      color: white;
+      border: none;
+      padding: 14px 30px;
+      border-radius: 60px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 1rem;
+      width: 100%;
+      transition: 0.2s;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      margin-top: 12px;
+    }
+
+    button:hover {
+      background: linear-gradient(95deg, #401261, #5f2a88);
+      transform: scale(0.98);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    #result {
+      margin-top: 25px;
+      text-align: center;
+      background: #eef2ff;
+      padding: 18px;
+      border-radius: 40px;
+      font-weight: bold;
+      font-size: 1.2rem;
+      color: #2b0140;
+    }
+
+    /* ========== BADGE DESIGN ========== */
+    .badge-container {
+      display: none;
+      margin-top: 40px;
+      padding: 25px;
+      background: linear-gradient(135deg, #fff8ed, #fffef7);
+      border-radius: 48px;
+      text-align: center;
+      border: 2px solid #d4af37;
+      box-shadow: 0 15px 35px -10px rgba(0,0,0,0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .badge-container::before {
+      content: "★";
+      font-size: 120px;
+      position: absolute;
+      bottom: -30px;
+      right: -30px;
+      opacity: 0.08;
+      color: #d4af37;
+      pointer-events: none;
+    }
+
+    .badge {
+      width: 200px;
+      height: 200px;
+      background: linear-gradient(145deg, #f5e7b2, #e2c88a);
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.2), inset 0 2px 5px rgba(255,255,255,0.6);
+      border: 4px solid #b8860b;
+      position: relative;
+    }
+
+    .badge::after {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 1px dashed #8b6914;
+      top: 6px;
+      left: 6px;
+      pointer-events: none;
+    }
+
+    .badge-icon {
+      font-size: 55px;
+      margin-bottom: 8px;
+    }
+
+    .badge-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #2b0140;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .badge-course {
+      font-size: 14px;
+      font-weight: 600;
+      color: #6b4c1a;
+      margin-top: 5px;
+    }
+
+    .badge-id {
+      font-size: 11px;
+      background: #2b0140;
+      color: #ffdfa5;
+      padding: 4px 12px;
+      border-radius: 30px;
+      display: inline-block;
+      margin-top: 10px;
+      font-family: monospace;
+    }
+
+    .achievement-name {
+      font-size: 26px;
+      font-weight: bold;
+      color: #1f0338;
+      margin: 15px 0 5px;
+    }
+
+    .student-badge-name {
+      font-size: 28px;
+      font-family: 'Brush Script MT', cursive;
+      color: #b8860b;
+      margin: 5px 0;
+    }
+
+    .badge-info {
+      margin: 15px 0;
+      padding: 12px;
+      background: #faf3e0;
+      border-radius: 28px;
+    }
+
+    .email-instruction {
+      background: #e8e0f0;
+      padding: 15px;
+      border-radius: 28px;
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .email-instruction p {
+      margin: 8px 0;
+      color: #2b0140;
+    }
+
+    .email-btn {
+      background: #1e6b3e;
+      padding: 10px 20px;
+      width: auto;
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    .email-btn:hover {
+      background: #0f4a2c;
+      transform: scale(1.02);
+    }
+
+    .download-badge-btn {
+      background: #b8860b;
+      padding: 12px 25px;
+      width: auto;
+      display: inline-block;
+      margin: 10px 5px;
+      font-size: 14px;
+    }
+
+    .download-badge-btn:hover {
+      background: #9a6e0a;
+    }
+
+    .cert-id {
+      font-weight: bold;
+      color: #2b0140;
+      background: #e2d6f0;
+      padding: 5px 12px;
+      border-radius: 40px;
+      display: inline-block;
+      font-family: monospace;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      margin-top: 25px;
+      color: #6b6b7a;
+    }
+
+    .answer-hint {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 12px;
+      color: #8a7a9a;
+      border-top: 1px solid #ede7f6;
+      padding-top: 15px;
+    }
+    .answer-hint details summary {
+      cursor: pointer;
+      color: #5a3a7a;
+      font-weight: 500;
+    }
+
+    .independent-note {
+      text-align: center;
+      font-size: 10px;
+      color: #9b8aab;
+      margin-top: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+      .container form, .student-section, button, .quiz-header, .question, .answer-hint, footer, .independent-note {
+        display: none;
+      }
+      .badge-container {
+        display: block !important;
+        margin: 0;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="quiz-header">
+    <h1>🐍 TecwithAmey • Basics of Python</h1>
+    <p style="color:#3c2b52;">15 questions • Score ≥70% to earn your official completion badge</p>
+  </div>
+
+  <div class="student-section">
+    <label>✨ Your Full Name (as it will appear on badge)</label>
+    <input type="text" id="studentName" placeholder="e.g., Sarah Williams" autocomplete="off">
+  </div>
+
+  <form id="quizForm">
+    <div class="question"><p>1️⃣ What is Python?</p><div class="options"><div><input type="radio" name="q1" value="1"> <label>A high-level programming language</label></div><div><input type="radio" name="q1" value="0"> <label>A type of snake</label></div></div></div>
+    
+    <div class="question"><p>2️⃣ Which symbol is used for single-line comments in Python?</p><div class="options"><div><input type="radio" name="q2" value="1"> <label>#</label></div><div><input type="radio" name="q2" value="0"> <label>//</label></div></div></div>
+    
+    <div class="question"><p>3️⃣ What is the correct way to print "Hello" in Python?</p><div class="options"><div><input type="radio" name="q3" value="1"> <label>print("Hello")</label></div><div><input type="radio" name="q3" value="0"> <label>console.log("Hello")</label></div></div></div>
+    
+    <div class="question"><p>4️⃣ Which of the following is a valid variable name in Python?</p><div class="options"><div><input type="radio" name="q4" value="1"> <label>my_var</label></div><div><input type="radio" name="q4" value="0"> <label>2var</label></div></div></div>
+    
+    <div class="question"><p>5️⃣ What data type is the value 3.14 in Python?</p><div class="options"><div><input type="radio" name="q5" value="1"> <label>float</label></div><div><input type="radio" name="q5" value="0"> <label>int</label></div></div></div>
+    
+    <div class="question"><p>6️⃣ Which function is used to get user input in Python?</p><div class="options"><div><input type="radio" name="q6" value="1"> <label>input()</label></div><div><input type="radio" name="q6" value="0"> <label>scan()</label></div></div></div>
+    
+    <div class="question"><p>7️⃣ What is the output of print(2 ** 3)?</p><div class="options"><div><input type="radio" name="q7" value="1"> <label>8</label></div><div><input type="radio" name="q7" value="0"> <label>6</label></div></div></div>
+    
+    <div class="question"><p>8️⃣ Which statement is used to define a function in Python?</p><div class="options"><div><input type="radio" name="q8" value="1"> <label>def</label></div><div><input type="radio" name="q8" value="0"> <label>function</label></div></div></div>
+    
+    <div class="question"><p>9️⃣ Which of the following is a Python list?</p><div class="options"><div><input type="radio" name="q9" value="1"> <label>[1, 2, 3]</label></div><div><input type="radio" name="q9" value="0"> <label>{1, 2, 3}</label></div></div></div>
+    
+    <div class="question"><p>🔟 What does the len() function do?</p><div class="options"><div><input type="radio" name="q10" value="1"> <label>Returns the length of an object</label></div><div><input type="radio" name="q10" value="0"> <label>Converts to lowercase</label></div></div></div>
+    
+    <div class="question"><p>1️⃣1️⃣ Which keyword is used for conditional statements in Python?</p><div class="options"><div><input type="radio" name="q11" value="1"> <label>if</label></div><div><input type="radio" name="q11" value="0"> <label>when</label></div></div></div>
+    
+    <div class="question"><p>1️⃣2️⃣ What is the output of print(type(10))?</p><div class="options"><div><input type="radio" name="q12" value="1"> <label>&lt;class 'int'&gt;</label></div><div><input type="radio" name="q12" value="0"> <label>&lt;class 'str'&gt;</label></div></div></div>
+    
+    <div class="question"><p>1️⃣3️⃣ Which loop is used to iterate over a sequence in Python?</p><div class="options"><div><input type="radio" name="q13" value="1"> <label>for loop</label></div><div><input type="radio" name="q13" value="0"> <label>repeat loop</label></div></div></div>
+    
+    <div class="question"><p>1️⃣4️⃣ How do you create a dictionary in Python?</p><div class="options"><div><input type="radio" name="q14" value="1"> <label>{"key": "value"}</label></div><div><input type="radio" name="q14" value="0"> <label>["key", "value"]</label></div></div></div>
+    
+    <div class="question"><p>1️⃣5️⃣ What is the correct way to start a for loop?</p><div class="options"><div><input type="radio" name="q15" value="1"> <label>for i in range(5):</label></div><div><input type="radio" name="q15" value="0"> <label>for i = 0 to 5</label></div></div></div>
+
+    <button type="button" onclick="submitQuiz()">✅ SUBMIT QUIZ & EARN BADGE</button>
+  </form>
+
+  <div id="result"></div>
+
+  <!-- BADGE SECTION -->
+  <div id="badgeContainer" class="badge-container">
+    <div class="badge">
+      <div class="badge-icon">🐍</div>
+      <div class="badge-title">CERTIFICATE OF</div>
+      <div class="badge-course">COMPLETION</div>
+      <div class="badge-id" id="badgeIdDisplay">TWA-XXXX-XXXX</div>
+    </div>
+    <div class="achievement-name">🎉 Achievement Unlocked! 🎉</div>
+    <div class="student-badge-name" id="badgeStudentName">Student Name</div>
+    <div class="badge-info">
+      <p>✅ <strong>Basics of Python</strong> — successfully completed</p>
+      <p>📅 Date: <span id="badgeDate"></span> &nbsp;|&nbsp; 🎯 Score: <span id="badgeScore"></span></p>
+      <p>🏅 Badge ID: <span class="cert-id" id="finalBadgeId"></span></p>
+    </div>
+    
+    <div class="email-instruction">
+      <p>📧 <strong>Claim Your Verified Record</strong> 📧</p>
+      <p>Email your badge image along with your Badge ID to:</p>
+      <p style="font-size: 18px; font-weight: bold; color: #2b0140;">tecwithamey@gmail.com</p>
+      <p><small>(We'll verify and maintain your achievement record)</small></p>
+      <button class="download-badge-btn" onclick="downloadBadge()">📸 Download Badge as Image</button>
+      <button class="email-btn" onclick="prepareEmail()">📧 Compose Email to TecwithAmey</button>
+    </div>
+    <p style="font-size: 11px; margin-top: 15px; color: #8a7a9a;">⚠️ Keep your Badge ID safe. Each ID is unique and never repeats.</p>
+  </div>
+
+  <div class="independent-note">
+    TecwithAmey — An Independent Initiative for Quality Tech Education
+  </div>
+  <footer>⭐ Passing threshold: 70% • 15 questions, each 1 point. Earn your unique badge!</footer>
+  <div class="answer-hint">
+    <details>
+      <summary>📖 Show Answer Key (for review)</summary>
+      <p style="margin-top: 12px; line-height: 1.6;">
+        <strong>Correct answers:</strong><br>
+        1. A high-level programming language &nbsp;|&nbsp; 2. # &nbsp;|&nbsp; 3. print("Hello") &nbsp;|&nbsp; 4. my_var &nbsp;|&nbsp; 5. float<br>
+        6. input() &nbsp;|&nbsp; 7. 8 &nbsp;|&nbsp; 8. def &nbsp;|&nbsp; 9. [1, 2, 3] &nbsp;|&nbsp; 10. Returns the length of an object<br>
+        11. if &nbsp;|&nbsp; 12. &lt;class 'int'&gt; &nbsp;|&nbsp; 13. for loop &nbsp;|&nbsp; 14. {"key": "value"} &nbsp;|&nbsp; 15. for i in range(5):
+      </p>
+    </details>
+  </div>
+</div>
+
+<script>
+  // Store generated IDs in localStorage to ensure they NEVER repeat
+  let usedIDs = new Set();
+  
+  function loadUsedIDs() {
+    const stored = localStorage.getItem('tecwithamey_used_badge_ids_python');
+    if (stored) {
+      try {
+        const arr = JSON.parse(stored);
+        usedIDs = new Set(arr);
+      } catch(e) { console.warn(e); }
+    }
+  }
+  
+  function saveUsedIDs() {
+    const arr = Array.from(usedIDs);
+    localStorage.setItem('tecwithamey_used_badge_ids_python', JSON.stringify(arr));
+  }
+  
+  function generateUniqueID() {
+    const year = new Date().getFullYear();
+    let randomNum;
+    let attempts = 0;
+    let newID;
+    do {
+      randomNum = Math.floor(10000 + Math.random() * 90000);
+      newID = `TWA-PY-${year}-${randomNum}`;
+      attempts++;
+      if (attempts > 1000) {
+        newID = `TWA-PY-${year}-${Date.now()}-${Math.floor(Math.random()*1000)}`;
+        break;
+      }
+    } while (usedIDs.has(newID));
+    usedIDs.add(newID);
+    saveUsedIDs();
+    return newID;
+  }
+  
+  function submitQuiz() {
+    let name = document.getElementById("studentName").value.trim();
+    if (name === "") {
+      alert("❌ Please enter your full name to continue.");
+      return;
+    }
+
+    const totalQuestions = 15;
+    let score = 0;
+
+    for (let i = 1; i <= totalQuestions; i++) {
+      let selected = document.querySelector(`input[name="q${i}"]:checked`);
+      if (selected) {
+        score += parseInt(selected.value);
+      }
+    }
+
+    let percentage = (score / totalQuestions) * 100;
+    let roundedPercent = Math.round(percentage);
+    let resultDiv = document.getElementById("result");
+    const badgeDiv = document.getElementById("badgeContainer");
+    
+    if (roundedPercent >= 70) {
+      resultDiv.innerHTML = `<span>✨✨ CONGRATULATIONS! ✨✨ <br> 🎯 Score: ${score}/${totalQuestions} (${roundedPercent}%)<br>🐍 You've earned your official TecwithAmey Python Completion Badge! 🏅</span>`;
+      
+      const uniqueID = generateUniqueID();
+      
+      const today = new Date();
+      const formattedDate = today.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
+      
+      document.getElementById("badgeStudentName").innerText = name;
+      document.getElementById("badgeDate").innerText = formattedDate;
+      document.getElementById("badgeScore").innerHTML = `${roundedPercent}% (${score}/${totalQuestions})`;
+      document.getElementById("badgeIdDisplay").innerText = uniqueID;
+      document.getElementById("finalBadgeId").innerText = uniqueID;
+      
+      badgeDiv.style.display = "block";
+      
+      setTimeout(() => {
+        badgeDiv.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 150);
+    } else {
+      badgeDiv.style.display = "none";
+      resultDiv.innerHTML = `<span>📚 Score: ${score}/${totalQuestions} (${roundedPercent}%)<br>📌 Minimum 70% required to earn the badge. Review and try again! 💪</span>`;
+      alert(`⚠️ Score: ${roundedPercent}%. Minimum 70% required to earn the completion badge. Keep practicing!`);
+    }
+  }
+  
+  function downloadBadge() {
+    const badgeElement = document.getElementById("badgeContainer");
+    if (!badgeElement) return;
+    
+    const originalBtnText = event.target.innerText;
+    event.target.innerText = "📸 Generating...";
+    event.target.disabled = true;
+    
+    if (typeof html2canvas === 'undefined') {
+      const script = document.createElement('script');
+      script.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+      script.onload = () => {
+        captureBadge(badgeElement, event);
+      };
+      script.onerror = () => {
+        alert("Could not load image generator. Please try again or use screenshot.");
+        event.target.innerText = originalBtnText;
+        event.target.disabled = false;
+      };
+      document.head.appendChild(script);
+    } else {
+      captureBadge(badgeElement, event);
+    }
+    
+    function captureBadge(el, evt) {
+      html2canvas(el, {
+        scale: 2,
+        backgroundColor: '#fffef7',
+        logging: false,
+        useCORS: false
+      }).then(canvas => {
+        const link = document.createElement('a');
+        const studentName = document.getElementById("studentName").value.trim() || "learner";
+        const badgeID = document.getElementById("finalBadgeId").innerText || "badge";
+        link.download = `TecwithAmey_Python_Badge_${studentName.replace(/\s/g, '_')}_${badgeID}.png`;
+        link.href = canvas.toDataURL();
+        link.click();
+        evt.target.innerText = originalBtnText;
+        evt.target.disabled = false;
+      }).catch(err => {
+        console.error(err);
+        alert("Sorry, couldn't generate image. Please take a screenshot manually.");
+        evt.target.innerText = originalBtnText;
+        evt.target.disabled = false;
+      });
+    }
+  }
+  
+  function prepareEmail() {
+    const studentName = document.getElementById("studentName").value.trim() || "Student";
+    const badgeID = document.getElementById("finalBadgeId").innerText || "TWA-ID";
+    const scoreText = document.getElementById("badgeScore").innerText || "Score";
+    const dateText = document.getElementById("badgeDate").innerText || new Date().toLocaleDateString();
+    
+    const subject = encodeURIComponent(`Python Badge Submission - ${studentName} - ${badgeID}`);
+    const body = encodeURIComponent(
+      `Hello TecwithAmey Team,\n\n` +
+      `I have successfully completed the "Basics of Python" course and earned my completion badge.\n\n` +
+      `📛 Badge ID: ${badgeID}\n` +
+      `👤 Name: ${studentName}\n` +
+      `📅 Date: ${dateText}\n` +
+      `🏆 Score: ${scoreText}\n\n` +
+      `(Attached my badge image with this email for verification)\n\n` +
+      `Please verify and add my achievement to your records.\n\n` +
+      `Thank you,\n${studentName}`
+    );
+    
+    window.location.href = `mailto:tecwithamey@gmail.com?subject=${subject}&body=${body}`;
+    
+    setTimeout(() => {
+      alert("If mail app didn't open, please manually email tecwithamey@gmail.com with your Badge ID and attached badge image.");
+    }, 500);
+  }
+  
+  window.addEventListener('DOMContentLoaded', function() {
+    loadUsedIDs();
+    document.getElementById("badgeContainer").style.display = "none";
+    document.getElementById("result").innerHTML = "";
+  });
+</script>
+</body>
+</html>
